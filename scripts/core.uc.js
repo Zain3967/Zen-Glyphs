@@ -1,35 +1,57 @@
 // ==UserScript==
-// @name        Zen Glyphs
+// @name        Zen Glyphs - core
 // @include     main
 // ==/UserScript==
+// Builds one stylesheet from the icon lists in icons-*.uc.js. Load order does not matter.
 (() => {
   try { window.__zenGlyphs?.dispose(); } catch {}
 
-  const PREFS = ["zen-glyphs-library", "zen-glyphs-stroke", "zen-glyphs-nonscaling"];
-  // selector -> icon file name
-  const ICONS = { "#back-button": "back" };
+  const GROUPS = ["toolbar", "urlbar"];
+  const PREFS = [
+    "zen-glyphs-library",
+    "zen-glyphs-stroke",
+    "zen-glyphs-nonscaling",
+    ...GROUPS.map(group => `zen-glyphs-${group}-enabled`),
+    "zen-tweaks-menuicon-mode",
+    "zen-tweaks-historyanim-enabled",
+  ];
 
+  const root = document.documentElement;
   const sheet = new CSSStyleSheet();
 
   const render = () => {
-    const set = Services.prefs.getStringPref(PREFS[0], "lucide");
-    const stroke = Services.prefs.getStringPref(PREFS[1], "200");
-    const fixed = Services.prefs.getBoolPref(PREFS[2], false) ? "-fixed" : "";
-    // !important: Zen sets its own list-style-image on these buttons
-    sheet.replaceSync(Object.entries(ICONS).map(([selector, name]) =>
-      `${selector} { list-style-image: url("chrome://zen-glyphs/content/${set}/${name}.svg#w${stroke}${fixed}") !important; }`
-    ).join("\n"));
+    const set = Services.prefs.getStringPref("zen-glyphs-library", "lucide");
+    const stroke = Services.prefs.getStringPref("zen-glyphs-stroke", "200");
+    const fixed = Services.prefs.getBoolPref("zen-glyphs-nonscaling", false) ? "-fixed" : "";
+    const rules = [];
+
+    for (const group of GROUPS) {
+      const enabled = Services.prefs.getBoolPref(`zen-glyphs-${group}-enabled`, true);
+      root.setAttribute(`zen-glyphs-${group}-enabled`, enabled);
+      if (!enabled) continue;
+
+      for (const [selector, name, test] of window.zenGlyphsIcons?.[group] ?? []) {
+        if (test && !test()) continue;
+        // !important: Zen sets its own list-style-image on these elements
+        rules.push(`${selector} {
+          list-style-image: url("chrome://zen-glyphs/content/${set}/${name}.svg#w${stroke}${fixed}") !important;
+          -moz-context-properties: fill, fill-opacity;
+        }`);
+      }
+    }
+    sheet.replaceSync(rules.join("\n"));
   };
 
-  render();
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
   PREFS.forEach(pref => Services.prefs.addObserver(pref, render));
 
   const dispose = () => {
     PREFS.forEach(pref => Services.prefs.removeObserver(pref, render));
+    GROUPS.forEach(group => root.removeAttribute(`zen-glyphs-${group}-enabled`));
     document.adoptedStyleSheets = [...document.adoptedStyleSheets].filter(s => s !== sheet);
     window.removeEventListener("unload", dispose);
   };
-  window.__zenGlyphs = { dispose };
+  window.__zenGlyphs = { render, dispose };
   window.addEventListener("unload", dispose, { once: true });
+  render();
 })();

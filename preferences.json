@@ -50,5 +50,23 @@
     "property": "zen-glyphs-nonscaling",
     "label": "Non-scaling stroke",
     "defaultValue": false
+  },
+  {
+    "type": "text",
+    "label": "**Where to apply**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-glyphs-toolbar-enabled",
+    "label": "Toolbar and sidebar buttons",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-glyphs-urlbar-enabled",
+    "label": "Address bar and site controls",
+    "defaultValue": true
   }
 ]

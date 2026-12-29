@@ -1,0 +1,29 @@
+{
+  "id": "ZenGlyphs",
+  "name": "Zen Glyphs",
+  "description": "Lucide and Tabler icons for Zen Browser.",
+  "homepage": "https://github.com/Zain3967/Zen-Glyphs",
+  "author": "Zain",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "tags": [
+    "icons"
+  ],
+  "fork": [
+    "zen"
+  ],
+  "chromeManifest": "chrome.manifest",
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "preferences": "preferences.json",
+  "readme": "https://raw.githubusercontent.com/Zain3967/Zen-Glyphs/main/README.md",
+  "scripts": {
+    "scripts/core.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    }
+  }
+}

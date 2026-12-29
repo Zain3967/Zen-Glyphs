@@ -1,0 +1,11 @@
+/* Zen animates reload/stop with its own icon frames. Show our static icons instead. */
+:root[zen-glyphs-toolbar-enabled="true"] #stop-reload-button[animate] {
+  .toolbarbutton-animatable-box {
+    display: none !important;
+  }
+
+  :is(#reload-button, #stop-button):not([disabled]) > .toolbarbutton-icon {
+    fill: var(--toolbarbutton-icon-fill, currentColor) !important;
+    opacity: 1 !important;
+  }
+}

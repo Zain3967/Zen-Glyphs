@@ -14,7 +14,7 @@
     ["#translations-button-icon", "translate"],
     ["#star-button, #zen-bookmark-button, #zen-site-data-header-bookmark", "bookmark"],
     ["#star-button[starred]", "bookmark-filled"],
-    ["#zen-copy-current-url-button", "link"],
+    ["#zen-copy-current-url-button, #zen-copy-url-button image", "link"],
     ["#zen-site-data-header-share", "share"],
     ["#zen-site-data-header-screenshot", "screenshot"],
     ["#zen-site-data-header-boost", "boost"],

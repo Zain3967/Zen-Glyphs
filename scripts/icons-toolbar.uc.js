@@ -25,7 +25,7 @@
     ["#preferences-button", "settings"],
     ["#developer-button", "developer"],
     ["#screenshot-button", "screenshot"],
-    ["#library-button", "library"],
+    ["#library-button, #zen-library-button", "library"],
     ["#history-panelmenu", "history", historyFree],
     ["#sync-button", "sync"],
   ];

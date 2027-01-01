@@ -15,3 +15,8 @@
   :is(#zen-toggle-compact-mode, #zen-expand-sidebar-button) .toolbarbutton-icon {
   transform: scaleX(-1);
 }
+
+/* Zen draws the Library button with its own hover sprite. Show our static icon instead. */
+:root[zen-glyphs-toolbar-enabled="true"] #zen-library-button > .zen-library-sprite {
+  display: none;
+}

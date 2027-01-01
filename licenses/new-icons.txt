@@ -1,0 +1,7 @@
+Icons in icons/newicons/
+
+Based on New Icons by qumeqa: https://github.com/qumeqa/zen-icons
+Used and modified with the author's permission, given by email.
+
+These icons are not covered by this repository's MIT License.
+The menu, settings, boost and more icons were added for Zen Glyphs in the same style.

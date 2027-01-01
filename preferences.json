@@ -3,9 +3,13 @@
     "type": "dropdown",
     "property": "zen-glyphs-library",
     "label": "Icon set",
-    "defaultValue": "lucide",
+    "defaultValue": "newicons",
     "placeholder": false,
     "options": [
+      {
+        "label": "New Icons",
+        "value": "newicons"
+      },
       {
         "label": "Lucide",
         "value": "lucide"
@@ -20,9 +24,13 @@
     "type": "dropdown",
     "property": "zen-glyphs-stroke",
     "label": "Stroke width",
-    "defaultValue": "200",
+    "defaultValue": "auto",
     "placeholder": false,
     "options": [
+      {
+        "label": "Icon set default",
+        "value": "auto"
+      },
       {
         "label": "1",
         "value": "100"

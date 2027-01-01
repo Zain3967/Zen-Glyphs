@@ -20,8 +20,10 @@
   const sheet = new CSSStyleSheet();
 
   const render = () => {
-    const set = Services.prefs.getStringPref("zen-glyphs-library", "lucide");
-    const stroke = Services.prefs.getStringPref("zen-glyphs-stroke", "200");
+    const set = Services.prefs.getStringPref("zen-glyphs-library", "newicons");
+    let stroke = Services.prefs.getStringPref("zen-glyphs-stroke", "auto");
+    // New Icons are drawn at 1.5, Lucide and Tabler at 2
+    if (stroke === "auto") stroke = set === "newicons" ? "150" : "200";
     const fixed = Services.prefs.getBoolPref("zen-glyphs-nonscaling", false) ? "-fixed" : "";
     const rules = [];
 

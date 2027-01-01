@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"
+     stroke="context-fill" stroke-opacity="context-fill-opacity" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    #icon * { stroke-width: 2; }
+    #w100:target ~ #icon * { stroke-width: 1; }
+    #w100-fixed:target ~ #icon * { stroke-width: 1; vector-effect: non-scaling-stroke; }
+    #w125:target ~ #icon * { stroke-width: 1.25; }
+    #w125-fixed:target ~ #icon * { stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+    #w150:target ~ #icon * { stroke-width: 1.5; }
+    #w150-fixed:target ~ #icon * { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    #w175:target ~ #icon * { stroke-width: 1.75; }
+    #w175-fixed:target ~ #icon * { stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+    #w200:target ~ #icon * { stroke-width: 2; }
+    #w200-fixed:target ~ #icon * { stroke-width: 2; vector-effect: non-scaling-stroke; }
+  </style>
+  <g id="w100"/><g id="w100-fixed"/>
+  <g id="w125"/><g id="w125-fixed"/>
+  <g id="w150"/><g id="w150-fixed"/>
+  <g id="w175"/><g id="w175-fixed"/>
+  <g id="w200"/><g id="w200-fixed"/>
+  <g id="icon">
+    <circle cx="4.25" cy="4.25" r="1.75"/>
+    <circle cx="4.25" cy="11.75" r="1.75"/>
+    <path d="M5.500 5.500L13.250 13M5.500 10.500L13.250 3"/>
+  </g>
+</svg>

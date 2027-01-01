@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"
+     stroke="context-fill" stroke-opacity="context-fill-opacity" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    #icon * { stroke-width: 2; }
+    #w100:target ~ #icon * { stroke-width: 1; }
+    #w100-fixed:target ~ #icon * { stroke-width: 1; vector-effect: non-scaling-stroke; }
+    #w125:target ~ #icon * { stroke-width: 1.25; }
+    #w125-fixed:target ~ #icon * { stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+    #w150:target ~ #icon * { stroke-width: 1.5; }
+    #w150-fixed:target ~ #icon * { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    #w175:target ~ #icon * { stroke-width: 1.75; }
+    #w175-fixed:target ~ #icon * { stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+    #w200:target ~ #icon * { stroke-width: 2; }
+    #w200-fixed:target ~ #icon * { stroke-width: 2; vector-effect: non-scaling-stroke; }
+  </style>
+  <g id="w100"/><g id="w100-fixed"/>
+  <g id="w125"/><g id="w125-fixed"/>
+  <g id="w150"/><g id="w150-fixed"/>
+  <g id="w175"/><g id="w175-fixed"/>
+  <g id="w200"/><g id="w200-fixed"/>
+  <g id="icon">
+    <path d="M2.500 12V4.500a1.500 1.500 0 0 1 1.5-1.500h2.250l1.75 2h3.5a1.500 1.500 0 0 1 1.500 1.5v.75"/>
+    <path d="M2.500 12l1.6-4.100a1 1 0 0 1 .93-.65h8.220a.75.75 0 0 1 .7 1l-1.350 3.9a1.250 1.250 0 0 1-1.2.850H3.500a1 1 0 0 1-1-1z"/>
+  </g>
+</svg>

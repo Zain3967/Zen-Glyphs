@@ -19,8 +19,7 @@
   <g id="w175"/><g id="w175-fixed"/>
   <g id="w200"/><g id="w200-fixed"/>
   <g id="icon">
-    <path d="M5 12l14 0" />
-    <path d="M5 12l6 6" />
-    <path d="M5 12l6 -6" />
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 6l-6 6l6 6" />
   </g>
 </svg>

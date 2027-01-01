@@ -9,3 +9,9 @@
     opacity: 1 !important;
   }
 }
+
+/* Mirror the sidebar icons when the sidebar is on the right, as Zen does. */
+:root[zen-glyphs-toolbar-enabled="true"][zen-right-side="true"]
+  :is(#zen-toggle-compact-mode, #zen-expand-sidebar-button) .toolbarbutton-icon {
+  transform: scaleX(-1);
+}

@@ -23,6 +23,7 @@
     "scripts/core.uc.js": { "include": ["chrome://browser/content/browser.xhtml"] },
     "scripts/icons-toolbar.uc.js": { "include": ["chrome://browser/content/browser.xhtml"] },
     "scripts/icons-urlbar.uc.js": { "include": ["chrome://browser/content/browser.xhtml"] },
-    "scripts/icons-menus.uc.js": { "include": ["chrome://browser/content/browser.xhtml"] }
+    "scripts/icons-menus.uc.js": { "include": ["chrome://browser/content/browser.xhtml"] },
+    "scripts/icons-settings.uc.js": { "include": ["chrome://browser/content/browser.xhtml"] }
   }
 }

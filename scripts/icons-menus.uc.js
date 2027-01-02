@@ -82,15 +82,6 @@
     ['#context_zen-add-domain-to-routing', "external"],
     ['#context_zen-reset-pinned-tab', "reload"],
     ['#context_zen-replace-pinned-url-with-current', "link"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(1)', "developer"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(2)', "tools"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(3)', "sync"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(4)', "inspect"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(5)', "developer"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(6)', "sidebar-expand"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(7)', "theme"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(8)', "text-encoding"],
-    ['#appmenu-developer-tools-view > toolbarbutton:nth-child(9)', "extensions"],
     ['#appMenuRecentlyClosedWindows', "new-window"],
     ['#panelMenuBookmarkThisPage', "bookmark"],
     ['#panelMenu_searchBookmarks', "find"],
@@ -110,6 +101,16 @@
     ['#PanelUI-fxa-menu-sync-prefs-button', "settings"],
     ['#PanelUI-fxa-menu-account-signout-button', "exit"],
     ['#fxa-manage-account-button', "account"],
+    // Developer tools have no ids, so most are matched by their English label
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Web Developer Tools"]', "developer"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Task Manager"]', "tools"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Remote Debugging"]', "sync"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Browser Toolbox"]', "inspect"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Browser Console"]', "developer"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Responsive Design Mode"]', "sidebar-expand"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Eyedropper"]', "theme"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[label="Page Source"]', "text-encoding"],
+    [':is(#PanelUI-developer-tools-view, #appmenu-developer-tools-view) > toolbarbutton[data-l10n-id="appmenu-developer-tools-extensions"]', "extensions"],
   ];
   window.__zenGlyphs?.render();
 })();

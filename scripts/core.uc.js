@@ -74,6 +74,10 @@
           toolbarbutton:is(${selector}) {
             list-style-image: ${url} !important;
             -moz-context-properties: fill, fill-opacity;
+          }
+          /* New Icons and Tabler have more padding than Lucide, so enlarge them a little */
+          toolbarbutton:is(${selector}) > .toolbarbutton-icon {
+            scale: ${set === "lucide" ? "1" : "var(--zen-glyphs-menu-icon-scale, 1.1)"};
           }`);
           continue;
         }

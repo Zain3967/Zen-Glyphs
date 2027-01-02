@@ -16,6 +16,10 @@
     "zen-tweaks-historyanim-enabled",
   ];
 
+  // Menu entries that draw their own icon, and entries showing a checkmark
+  const OWN_ICON = ".menuitem-iconic, .menu-iconic";
+  const CHECKED = "[checked]";
+
   const root = document.documentElement;
   const sheet = new CSSStyleSheet();
 
@@ -26,6 +30,7 @@
     if (stroke === "auto") stroke = set === "newicons" ? "150" : "200";
     const fixed = Services.prefs.getBoolPref("zen-glyphs-nonscaling", false) ? "-fixed" : "";
     const rules = [];
+    const menuSelectors = [];
 
     for (const group of GROUPS) {
       const enabled = Services.prefs.getBoolPref(`zen-glyphs-${group}-enabled`, true);
@@ -36,15 +41,36 @@
         if (test && !test()) continue;
         const url = `url("chrome://zen-glyphs/content/${set}/${name}.svg#w${stroke}${fixed}")`;
         if (group === "menus") {
-          // Menu entries have a hidden icon slot. App menu entries are toolbar buttons.
+          menuSelectors.push(selector);
           const item = `:is(menu, menuitem):is(${selector})`;
-          rules.push(`${item} { --menuitem-icon: ${url} !important; }
-          ${item}:not([type="checkbox"], [type="radio"]) > .menu-icon {
+          // Method from Context Menu Icons (MIT): paint the icon on the entry itself.
+          // !important: Zen and themes set their own background and fill on menu entries.
+          rules.push(`${item}:not(${OWN_ICON}, ${CHECKED}) {
+            background-image: ${url} !important;
+            background-repeat: no-repeat !important;
+            background-origin: content-box !important;
+            background-position: left center !important;
+            background-size: 16px !important;
+            -moz-context-properties: fill, fill-opacity !important;
+            fill: currentColor !important;
+          }
+          ${item}:not(${OWN_ICON}, ${CHECKED}):dir(rtl) {
+            background-position: right center !important;
+          }
+          /* Unticked checkboxes: drop the empty checkmark slot */
+          ${item}:is([type="checkbox"], [type="radio"]):not([checked]) > .menu-icon {
+            display: none !important;
+          }
+          /* Entries that already have an icon slot, such as the Back/Reload row */
+          ${item}:is(${OWN_ICON}) {
+            --menuitem-icon: ${url} !important;
+            list-style-image: ${url} !important;
+          }
+          ${item}:is(${OWN_ICON}) > .menu-icon {
             content: var(--menuitem-icon) !important;
-            display: flex !important;
-            visibility: visible !important;
             -moz-context-properties: fill, fill-opacity;
           }
+          /* App menu entries are toolbar buttons */
           toolbarbutton:is(${selector}) {
             list-style-image: ${url} !important;
             -moz-context-properties: fill, fill-opacity;
@@ -57,6 +83,14 @@
           -moz-context-properties: fill, fill-opacity;
         }`);
       }
+    }
+    // Make room for the icon, and keep text aligned across the same menu
+    if (menuSelectors.length) {
+      rules.push(`menupopup:has(> :is(menu, menuitem):is(${menuSelectors.join(", ")}))
+        > :is(menu, menuitem, menucaption):not(${OWN_ICON}, ${CHECKED})
+        > :is(.menu-text, .menu-highlightable-text) {
+        padding-inline-start: var(--zen-glyphs-menu-text-offset, 24px) !important;
+      }`);
     }
     sheet.replaceSync(rules.join("\n"));
   };

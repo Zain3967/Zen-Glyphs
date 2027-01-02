@@ -14,5 +14,6 @@ Install with [Sine](https://github.com/CosmoCreeper/Sine) using `Zain3967/Zen-Gl
 ## Credits
 
 - [New Icons](https://github.com/qumeqa/zen-icons) by qumeqa, used and modified with permission, see `licenses/new-icons.txt`
+- [Context Menu Icons](https://github.com/Starry-AXQG/Context-Menu-Icons) by Starry-AXQG, menu icon method adapted under the MIT license, see `licenses/context-menu-icons.txt`
 - [Lucide](https://lucide.dev), see `licenses/lucide.txt`
 - [Tabler Icons](https://tabler.io/icons), see `licenses/tabler.txt`

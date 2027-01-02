@@ -2,7 +2,7 @@
 
 New Icons, Lucide and Tabler icons for Zen Browser, with adjustable stroke width and non-scaling stroke.
 
-Replaces toolbar, sidebar and address bar icons. Settings and menus are planned.
+Replaces toolbar, sidebar and address bar icons, and adds icons to menus. Settings page icons are planned. The New Icons versions of some menu icons are Lucide shapes redrawn on a 16px grid.
 
 ## Adding an icon
 

@@ -76,5 +76,11 @@
     "property": "zen-glyphs-urlbar-enabled",
     "label": "Address bar and site controls",
     "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-glyphs-menus-enabled",
+    "label": "Menus",
+    "defaultValue": true
   }
 ]

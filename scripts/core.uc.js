@@ -6,7 +6,7 @@
 (() => {
   try { window.__zenGlyphs?.dispose(); } catch {}
 
-  const GROUPS = ["toolbar", "urlbar"];
+  const GROUPS = ["toolbar", "urlbar", "menus"];
   const PREFS = [
     "zen-glyphs-library",
     "zen-glyphs-stroke",
@@ -34,9 +34,26 @@
 
       for (const [selector, name, test] of window.zenGlyphsIcons?.[group] ?? []) {
         if (test && !test()) continue;
+        const url = `url("chrome://zen-glyphs/content/${set}/${name}.svg#w${stroke}${fixed}")`;
+        if (group === "menus") {
+          // Menu entries have a hidden icon slot. App menu entries are toolbar buttons.
+          const item = `:is(menu, menuitem):is(${selector})`;
+          rules.push(`${item} { --menuitem-icon: ${url} !important; }
+          ${item}:not([type="checkbox"], [type="radio"]) > .menu-icon {
+            content: var(--menuitem-icon) !important;
+            display: flex !important;
+            visibility: visible !important;
+            -moz-context-properties: fill, fill-opacity;
+          }
+          toolbarbutton:is(${selector}) {
+            list-style-image: ${url} !important;
+            -moz-context-properties: fill, fill-opacity;
+          }`);
+          continue;
+        }
         // !important: Zen sets its own list-style-image on these elements
         rules.push(`${selector} {
-          list-style-image: url("chrome://zen-glyphs/content/${set}/${name}.svg#w${stroke}${fixed}") !important;
+          list-style-image: ${url} !important;
           -moz-context-properties: fill, fill-opacity;
         }`);
       }

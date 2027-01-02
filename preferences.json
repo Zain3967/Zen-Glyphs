@@ -82,5 +82,11 @@
     "property": "zen-glyphs-menus-enabled",
     "label": "Menus",
     "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-glyphs-settings-enabled",
+    "label": "Settings page",
+    "defaultValue": true
   }
 ]

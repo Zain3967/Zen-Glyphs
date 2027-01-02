@@ -6,7 +6,7 @@
 (() => {
   try { window.__zenGlyphs?.dispose(); } catch {}
 
-  const GROUPS = ["toolbar", "urlbar", "menus"];
+  const GROUPS = ["toolbar", "urlbar", "menus", "settings"];
   const PREFS = [
     "zen-glyphs-library",
     "zen-glyphs-stroke",
@@ -23,6 +23,21 @@
   const root = document.documentElement;
   const sheet = new CSSStyleSheet();
 
+  // Settings icons sit inside shadow roots, which only a user sheet can reach
+  const sss = Cc["@mozilla.org/content/style-sheet-service;1"]
+    .getService(Ci.nsIStyleSheetService);
+  let settingsUri = null;
+
+  const setSettingsSheet = css => {
+    if (settingsUri && sss.sheetRegistered(settingsUri, sss.USER_SHEET)) {
+      sss.unregisterSheet(settingsUri, sss.USER_SHEET);
+    }
+    settingsUri = css ? Services.io.newURI(`data:text/css;charset=UTF-8,${encodeURIComponent(css)}`) : null;
+    if (settingsUri && !sss.sheetRegistered(settingsUri, sss.USER_SHEET)) {
+      sss.loadAndRegisterSheet(settingsUri, sss.USER_SHEET);
+    }
+  };
+
   const render = () => {
     const set = Services.prefs.getStringPref("zen-glyphs-library", "newicons");
     let stroke = Services.prefs.getStringPref("zen-glyphs-stroke", "auto");
@@ -31,6 +46,7 @@
     const fixed = Services.prefs.getBoolPref("zen-glyphs-nonscaling", false) ? "-fixed" : "";
     const rules = [];
     const menuSelectors = [];
+    const settingsRules = [];
 
     for (const group of GROUPS) {
       const enabled = Services.prefs.getBoolPref(`zen-glyphs-${group}-enabled`, true);
@@ -40,6 +56,24 @@
       for (const [selector, name, test] of window.zenGlyphsIcons?.[group] ?? []) {
         if (test && !test()) continue;
         const url = `url("chrome://zen-glyphs/content/${set}/${name}.svg#w${stroke}${fixed}")`;
+        if (group === "settings") {
+          // Here the "selector" is a list of original icon addresses
+          const images = selector.map(src => `img[src="${src}"]`).join(", ");
+          // Move the original picture out of view and draw ours behind it
+          settingsRules.push(`${images} {
+            object-position: -999px -999px !important;
+            background: ${url} center / contain no-repeat !important;
+            -moz-context-properties: fill, fill-opacity !important;
+            fill: currentColor !important;
+          }`);
+          if (name === "find") {
+            settingsRules.push(`input.with-icon {
+              background-image: ${url} !important;
+              -moz-context-properties: fill, fill-opacity !important;
+            }`);
+          }
+          continue;
+        }
         if (group === "menus") {
           menuSelectors.push(selector);
           const item = `:is(menu, menuitem):is(${selector})`;
@@ -97,12 +131,18 @@
       }`);
     }
     sheet.replaceSync(rules.join("\n"));
+    setSettingsSheet(settingsRules.length
+      ? `@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+        ${settingsRules.join("\n")}
+      }`
+      : "");
   };
 
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
   PREFS.forEach(pref => Services.prefs.addObserver(pref, render));
 
-  const dispose = () => {
+  const dispose = event => {
+    if (event?.type !== "unload") setSettingsSheet("");
     PREFS.forEach(pref => Services.prefs.removeObserver(pref, render));
     GROUPS.forEach(group => root.removeAttribute(`zen-glyphs-${group}-enabled`));
     document.adoptedStyleSheets = [...document.adoptedStyleSheets].filter(s => s !== sheet);
